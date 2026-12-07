@@ -2,6 +2,58 @@ import { brandMark, colorPrimitives } from "@varnish-ui/foundation";
 
 const { white, black, gray, red, orange, green, indigo } = colorPrimitives;
 
+/** Every semantic color token name. Light and dark themes must define all of them. */
+export const semanticColorTokens = [
+  "bgCanvas",
+  "bgSubtle",
+  "bgHover",
+  "bgPressed",
+  "bgInverse",
+  "bgBackdrop",
+  "fg1",
+  "fg2",
+  "fg3",
+  "fgDisabled",
+  "fgInverse",
+  "line1",
+  "line2",
+  "line3",
+  "lineDisabled",
+  "focusRing",
+  "brandMark1",
+  "brandMark2",
+  "brand",
+  "danger",
+  "success",
+  "warning",
+  "info",
+  "btnPrimaryBg",
+  "btnPrimaryFg",
+  "btnPrimaryBgHover",
+  "btnPrimaryBgActive",
+  "btnDangerBg",
+  "btnDangerFg",
+  "btnDangerBgHover",
+  "btnDangerBgActive",
+  "surfacePage",
+  "surfaceCard",
+  "textBody",
+  "textMuted",
+  "textCaption",
+  "textLink",
+  "borderDefault",
+  "borderStrong",
+  "borderHairline",
+] as const;
+
+export type SemanticColorToken = (typeof semanticColorTokens)[number];
+
+/**
+ * A semantic color map: token name -> CSS color value. Values are plain
+ * strings so light, dark and user-defined themes all share one type.
+ */
+export type SemanticColor = Record<SemanticColorToken, string>;
+
 /**
  * Semantic color tokens, light theme (standard). Components should reference
  * these names rather than raw palette steps. Based on the Digital Agency
@@ -50,7 +102,7 @@ export const lightSemanticColor = {
   borderDefault: gray[536],
   borderStrong: black,
   borderHairline: gray[200],
-} as const;
+} as const satisfies SemanticColor;
 
 /** Semantic color tokens, dark theme (`[data-theme="dark"]`). Same shape as light. */
 export const darkSemanticColor = {
@@ -94,7 +146,4 @@ export const darkSemanticColor = {
   borderDefault: gray[536],
   borderStrong: white,
   borderHairline: gray[800],
-} as const;
-
-export type SemanticColor = typeof lightSemanticColor;
-export type SemanticColorToken = keyof SemanticColor;
+} as const satisfies SemanticColor;
