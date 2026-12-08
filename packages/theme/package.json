@@ -20,7 +20,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./tokens.css": "./dist/tokens.css"
   },
   "files": [
     "dist"
@@ -37,5 +38,8 @@
   "devDependencies": {
     "tsup": "^9.0.0",
     "typescript": "5.9.3"
-  }
+  },
+  "sideEffects": [
+    "*.css"
+  ]
 }

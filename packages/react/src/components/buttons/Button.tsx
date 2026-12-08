@@ -2,6 +2,7 @@ import { Button as AriaButton, Link as AriaLink } from "react-aria-components";
 import type { ButtonProps as AriaButtonProps, LinkProps as AriaLinkProps } from "react-aria-components";
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
+import { markAriaTrigger } from "../internal/ariaTrigger";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost";
 export type ButtonSize = "sm" | "md" | "lg";
@@ -65,3 +66,5 @@ export function Button({
     </AriaButton>
   );
 }
+
+markAriaTrigger(Button);

@@ -2,6 +2,7 @@ import { Button as AriaButton } from "react-aria-components";
 import type { ButtonProps as AriaButtonProps } from "react-aria-components";
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
+import { markAriaTrigger } from "../internal/ariaTrigger";
 import type { ButtonSize, ButtonVariant } from "./Button";
 
 export interface IconButtonProps extends Omit<AriaButtonProps, "children"> {
@@ -30,3 +31,5 @@ export function IconButton({ label, variant = "secondary", size = "md", classNam
     </AriaButton>
   );
 }
+
+markAriaTrigger(IconButton);

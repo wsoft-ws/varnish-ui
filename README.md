@@ -54,20 +54,20 @@ packages/
 ## テーマの使い方
 
 コンポーネントの CSS はすべて `var(--bg-canvas)` `var(--fg-1)` のようなセマンティックな
-CSS カスタムプロパティだけを参照します。`@varnish-ui/react` を使うアプリは、起動時に一度
-`@varnish-ui/theme` でテーマの CSS 変数を注入する必要があります(Storybook では
-`.storybook/preview.tsx` がこれを行っています):
+CSS カスタムプロパティだけを参照します。トークン(基本色パレット `--gray-536` `--indigo-700` 等、
+ライト/ダークのセマンティックカラー、文字・余白・線・モーション)は `@varnish-ui/react/styles.css`
+に含まれているので、このファイルを1つ読み込むだけで使えます:
 
 ```tsx
-import { lightTheme, darkSemanticColor, themeToFullCssText } from "@varnish-ui/theme";
 import "@varnish-ui/react/styles.css";
-
-const style = document.createElement("style");
-style.textContent = themeToFullCssText(lightTheme, darkSemanticColor);
-document.head.appendChild(style);
 ```
 
+トークンだけが必要な場合は `@varnish-ui/theme/tokens.css` を読み込みます。独自テーマを使う場合は、
+`@varnish-ui/theme` の `themeToFullCssText(theme, darkColor)` で同じ形式の CSS を生成して上書きできます。
+
 ダークテーマへの切り替えは、任意の祖先要素に `data-theme="dark"` を付けるだけです。
+OS の「視差効果を減らす」(`prefers-reduced-motion: reduce`)が有効なときは、
+`--duration-*` がすべて `0ms` になり、トランジションとアニメーションが止まります。
 
 アイコン(`<Icon name="arrow-right" />`)は `lucide-react` を依存パッケージとして
 バンドルしています。追加のスクリプトタグは不要です。

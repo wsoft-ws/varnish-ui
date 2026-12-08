@@ -193,7 +193,8 @@ button.v-tag[data-focus-visible]{outline:var(--focus-width) solid var(--focus-ri
 .v-dialog-backdrop{position:fixed;inset:0;z-index:var(--z-modal);display:grid;place-items:center;padding:var(--space-6);background:var(--bg-backdrop);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .v-dialog-backdrop[data-entering]{animation:v-fade var(--duration-base) var(--ease-standard)}
 .v-dialog-backdrop[data-exiting]{animation:v-fade var(--duration-base) var(--ease-standard) reverse}
-.v-dialog-backdrop--contained{position:absolute}
+.v-dialog-backdrop--contained{position:absolute;animation:v-fade var(--duration-base) var(--ease-standard)}
+.v-dialog-backdrop--contained>.v-dialog{animation:v-rise var(--duration-slow) var(--ease-standard)}
 .v-dialog{display:flex;flex-direction:column;gap:var(--space-6);width:min(100%,var(--_w,560px));max-height:100%;overflow:auto;padding:var(--space-8);color:var(--fg-1);background:var(--bg-canvas);border:var(--line-width) solid var(--line-1);outline:none}
 .v-dialog[data-entering]{animation:v-rise var(--duration-slow) var(--ease-standard)}
 .v-dialog[data-exiting]{animation:v-rise var(--duration-slow) var(--ease-standard) reverse}
@@ -203,6 +204,8 @@ button.v-tag[data-focus-visible]{outline:var(--focus-width) solid var(--focus-ri
 .v-dialog__body{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--fg-1)}
 .v-dialog__foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-3);padding-top:var(--space-6);border-top:var(--line-width) solid var(--line-3)}
 /* tooltip */
+.v-tooltip__trigger{display:inline-flex}
+.v-tooltip__trigger:focus-visible{outline:var(--focus-width) solid var(--focus-ring);outline-offset:var(--focus-offset)}
 .v-tooltip__bubble{z-index:var(--z-tooltip);padding:6px 10px;font-size:var(--fs-caption);font-weight:var(--fw-bold);line-height:1.4;letter-spacing:var(--ls-ui);white-space:nowrap;color:var(--fg-1);background:var(--bg-canvas);border:var(--line-width) solid var(--line-1);outline:none}
 .v-tooltip__bubble[data-entering]{animation:v-tooltip-in var(--duration-fast) var(--ease-standard)}
 .v-tooltip__bubble[data-exiting]{animation:v-tooltip-in var(--duration-fast) var(--ease-standard) reverse}

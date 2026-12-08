@@ -1,4 +1,4 @@
-import type { Radius } from "@varnish-ui/foundation";
+import { colorPrimitives, type Radius } from "@varnish-ui/foundation";
 import type { SemanticColor } from "./semanticColor";
 import type { Theme } from "./theme";
 
@@ -35,10 +35,26 @@ const RADIUS_VAR_NAME: Record<keyof Radius, string> = {
 
 export const colorToCssVariables = (color: SemanticColor): Record<string, string> => bare(color);
 
-/** Flattens a theme into its full CSS custom property map (all token groups). */
+/**
+ * Primitive palette as CSS variables (`--white`, `--black`, `--gray-536`,
+ * `--indigo-700`, ...). Theme-independent: the same raw steps in light and dark.
+ */
+export const paletteToCssVariables = (): Record<string, string> => {
+  const { white, black, ...scales } = colorPrimitives;
+  const out: Record<string, string> = { "--white": white, "--black": black };
+  for (const [scale, steps] of Object.entries(scales)) {
+    for (const [step, value] of Object.entries(steps)) {
+      out[`--${scale}-${step}`] = value;
+    }
+  }
+  return out;
+};
+
+/** Flattens a theme into its full CSS custom property map (palette + all token groups). */
 export const themeToCssVariables = (theme: Theme): Record<string, string> => {
   const { color, spacing, layout, radius, typography, lines, motion } = theme;
   return {
+    ...paletteToCssVariables(),
     ...colorToCssVariables(color),
     ...prefixed("space", spacing),
     ...bare(layout),
@@ -81,9 +97,22 @@ export const colorToCssText = (color: SemanticColor, selector: string): string =
   toCssText(asDeclarations(colorToCssVariables(color)), selector);
 
 /**
- * Full stylesheet: light theme's complete token set on `:root`, plus the dark
- * theme's color overrides scoped to `[data-theme="dark"]` (spacing, radius,
- * typography, lines and motion never change between themes). Any element
+ * Honors `prefers-reduced-motion: reduce` by collapsing every duration token to
+ * 0ms, so transitions and enter/exit animations that use them stop moving.
+ */
+export const reducedMotionCssText = (theme: Theme, selector = ":root"): string => {
+  const zeroed = Object.keys(theme.motion.duration).map((key) => `--duration-${toKebabCase(key)}: 0ms;`);
+  return `@media (prefers-reduced-motion: reduce) {\n${toCssText(zeroed, selector)
+    .split("\n")
+    .map((line) => `  ${line}`)
+    .join("\n")}\n}`;
+};
+
+/**
+ * Full stylesheet: light theme's complete token set (including the primitive
+ * palette) on `:root`, the dark theme's color overrides scoped to
+ * `[data-theme="dark"]` (spacing, radius, typography, lines and motion never
+ * change between themes), and the reduced-motion override. Any element
  * carrying `data-theme="dark"` gets its own background/text color applied
  * directly, since it may not be the document root.
  */
@@ -97,5 +126,5 @@ export const themeToFullCssText = (lightTheme: Theme, darkColor: SemanticColor):
     ],
     '[data-theme="dark"]',
   );
-  return `${themeToCssText(lightTheme)}\n\n${darkBlock}`;
+  return `${themeToCssText(lightTheme)}\n\n${darkBlock}\n\n${reducedMotionCssText(lightTheme)}\n`;
 };

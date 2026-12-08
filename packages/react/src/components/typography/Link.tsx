@@ -2,6 +2,7 @@ import { Link as AriaLink } from "react-aria-components";
 import type { LinkProps as AriaLinkProps } from "react-aria-components";
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
+import { markAriaTrigger } from "../internal/ariaTrigger";
 
 export interface LinkProps extends Omit<AriaLinkProps, "children"> {
   /** No underline until hover (nav, footers) */
@@ -17,3 +18,5 @@ export function Link({ quiet = false, className, children, ...rest }: LinkProps)
     </AriaLink>
   );
 }
+
+markAriaTrigger(Link);
