@@ -1,4 +1,5 @@
 import { Dialog as AriaDialog, Heading, Modal, ModalOverlay } from "react-aria-components";
+import { useId } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../../cx";
 import { CloseButton } from "../internal/CloseButton";
@@ -20,6 +21,7 @@ export interface DialogProps {
 /** Modal dialog: white panel with a 1px black frame over a translucent, blurred backdrop. */
 export function Dialog({ open = false, onClose, title, footer, width = 560, contained = false, children, className }: DialogProps) {
   const dialogStyle = { "--_w": typeof width === "number" ? `${width}px` : width } as CSSProperties;
+  const titleId = useId();
   return (
     <ModalOverlay
       isOpen={open}
@@ -27,11 +29,14 @@ export function Dialog({ open = false, onClose, title, footer, width = 560, cont
       className={cx("v-dialog-backdrop", contained && "v-dialog-backdrop--contained")}
     >
       <Modal className={cx("v-dialog", className)} style={dialogStyle}>
-        <AriaDialog className="v-dialog__section">
+        {/* Explicit id/aria-labelledby, not the Heading slot's own id: react-aria's
+            useSlotId only looks for the heading on mount, so a title added after the
+            dialog is already open would otherwise never get linked as its name. */}
+        <AriaDialog className="v-dialog__section" aria-labelledby={title ? titleId : undefined}>
           {(title || onClose) && (
             <div className="v-dialog__head">
               {title && (
-                <Heading slot="title" className="v-dialog__title">
+                <Heading id={titleId} slot="title" className="v-dialog__title">
                   {title}
                 </Heading>
               )}
