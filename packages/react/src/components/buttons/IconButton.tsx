@@ -5,7 +5,7 @@ import { cx } from "../../cx";
 import type { ButtonSize, ButtonVariant } from "./Button";
 
 export interface IconButtonProps extends Omit<AriaButtonProps, "children"> {
-  /** Required accessible label (also used as title) */
+  /** Required accessible label. For a visible hover hint, wrap in <Tooltip> instead of relying on a native title attribute. */
   label: string;
   variant?: ButtonVariant;
   size?: ButtonSize;

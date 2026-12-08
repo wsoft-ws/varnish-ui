@@ -1,4 +1,4 @@
-import { Dialog as AriaDialog, Modal, ModalOverlay } from "react-aria-components";
+import { Dialog as AriaDialog, Heading, Modal, ModalOverlay } from "react-aria-components";
 import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../../cx";
 import { CloseButton } from "../internal/CloseButton";
@@ -27,10 +27,14 @@ export function Dialog({ open = false, onClose, title, footer, width = 560, cont
       className={cx("v-dialog-backdrop", contained && "v-dialog-backdrop--contained")}
     >
       <Modal className={cx("v-dialog", className)} style={dialogStyle}>
-        <AriaDialog className="v-dialog__section" aria-label={typeof title === "string" ? title : undefined}>
+        <AriaDialog className="v-dialog__section">
           {(title || onClose) && (
             <div className="v-dialog__head">
-              {title && <h2 className="v-dialog__title">{title}</h2>}
+              {title && (
+                <Heading slot="title" className="v-dialog__title">
+                  {title}
+                </Heading>
+              )}
               {onClose && <CloseButton onPress={onClose} />}
             </div>
           )}
