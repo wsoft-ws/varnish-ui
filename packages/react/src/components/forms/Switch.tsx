@@ -9,7 +9,7 @@ export interface SwitchProps extends SwitchFieldProps {
   className?: string;
 }
 
-/** On/off toggle with immediate effect. Outline track, solid knob when on. */
+/** On/off toggle with immediate effect. Outline track when off, filled track when on. */
 export function Switch({ label, description, className, ...rest }: SwitchProps) {
   return (
     <SwitchField className="v-check-field" {...rest}>
