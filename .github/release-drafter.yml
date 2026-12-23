@@ -1,46 +1,45 @@
 name-template: "v$RESOLVED_VERSION"
 tag-template: "v$RESOLVED_VERSION"
 
+# Sections come from the PR title (Conventional Commits) only. Labels are not
+# used for sections: v8 ORs `when` entries, so a label could never override a
+# conflicting title. Labels only exclude changes or force a version bump.
 categories:
+  - type: "pre-exclude"
+    when:
+      label: "skip-changelog"
   - title: "🚀 Features"
-    labels:
-      - "feature"
-      - "enhancement"
+    semver-increment: "minor"
+    exclusive: true
+    when:
+      conventional:
+        type: "feat"
   - title: "🐛 Bug Fixes"
-    labels:
-      - "fix"
-      - "bugfix"
-      - "bug"
+    exclusive: true
+    when:
+      conventional:
+        types: ["fix", "perf"]
   - title: "🧰 Maintenance"
-    labels:
-      - "chore"
-      - "maintenance"
-      - "dependencies"
+    exclusive: true
+    when:
+      conventional:
+        types: ["chore", "ci", "build", "refactor", "style", "docs", "test", "revert"]
+  - title: "Other Changes"
+  - type: "version-resolver"
+    semver-increment: "major"
+    when:
+      - conventional:
+          breaking: true
+      - labels: ["major", "breaking"]
+  - type: "version-resolver"
+    semver-increment: "minor"
+    when:
+      label: "minor"
+  - type: "version-resolver"
+    semver-increment: "patch"
 
-change-template: "- $TITLE (#$NUMBER) @$AUTHOR"
+change-template: "- $CHANGE_TITLE ($CHANGE_REFERENCE) $CHANGE_AUTHORS"
 change-title-escapes: '\<*_&'
-
-version-resolver:
-  major:
-    labels:
-      - "major"
-      - "breaking"
-  minor:
-    labels:
-      - "minor"
-      - "feature"
-      - "enhancement"
-  patch:
-    labels:
-      - "patch"
-      - "fix"
-      - "bugfix"
-      - "chore"
-      - "maintenance"
-  default: patch
-
-exclude-labels:
-  - "skip-changelog"
 
 template: |
   ## Changes
