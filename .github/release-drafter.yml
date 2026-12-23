@@ -1,46 +1,47 @@
 name-template: "v$RESOLVED_VERSION"
 tag-template: "v$RESOLVED_VERSION"
 
+# PR titles follow Conventional Commits, so categories match on the title
+# first; labels stay as a manual override.
 categories:
+  - type: "pre-exclude"
+    when:
+      label: "skip-changelog"
   - title: "🚀 Features"
-    labels:
-      - "feature"
-      - "enhancement"
+    semver-increment: "minor"
+    exclusive: true
+    when:
+      - conventional:
+          type: "feat"
+      - labels: ["feature", "enhancement"]
   - title: "🐛 Bug Fixes"
-    labels:
-      - "fix"
-      - "bugfix"
-      - "bug"
+    exclusive: true
+    when:
+      - conventional:
+          types: ["fix", "perf"]
+      - labels: ["fix", "bugfix", "bug"]
   - title: "🧰 Maintenance"
-    labels:
-      - "chore"
-      - "maintenance"
-      - "dependencies"
+    exclusive: true
+    when:
+      - conventional:
+          types: ["chore", "ci", "build", "refactor", "style", "docs", "test", "revert"]
+      - labels: ["chore", "maintenance", "dependencies"]
+  - title: "Other Changes"
+  - type: "version-resolver"
+    semver-increment: "major"
+    when:
+      - conventional:
+          breaking: true
+      - labels: ["major", "breaking"]
+  - type: "version-resolver"
+    semver-increment: "minor"
+    when:
+      label: "minor"
+  - type: "version-resolver"
+    semver-increment: "patch"
 
-change-template: "- $TITLE (#$NUMBER) @$AUTHOR"
+change-template: "- $CHANGE_TITLE ($CHANGE_REFERENCE) $CHANGE_AUTHORS"
 change-title-escapes: '\<*_&'
-
-version-resolver:
-  major:
-    labels:
-      - "major"
-      - "breaking"
-  minor:
-    labels:
-      - "minor"
-      - "feature"
-      - "enhancement"
-  patch:
-    labels:
-      - "patch"
-      - "fix"
-      - "bugfix"
-      - "chore"
-      - "maintenance"
-  default: patch
-
-exclude-labels:
-  - "skip-changelog"
 
 template: |
   ## Changes
