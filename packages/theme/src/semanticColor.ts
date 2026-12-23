@@ -104,32 +104,37 @@ export const lightSemanticColor = {
   borderHairline: gray[200],
 } as const satisfies SemanticColor;
 
-/** Semantic color tokens, dark theme (`[data-theme="dark"]`). Same shape as light. */
+/**
+ * Semantic color tokens, dark theme (`[data-theme="dark"]`). Same shape as light.
+ * Canvas is gray 950 and text gray 100 instead of pure black/white: all text is
+ * weight 700, and pure white on pure black halates (worse with astigmatism) and
+ * smears on OLED while scrolling. Contrast ratios below are against gray 950.
+ */
 export const darkSemanticColor = {
-  bgCanvas: black,
+  bgCanvas: gray[950],
   bgSubtle: gray[900],
   bgHover: gray[900],
   bgPressed: gray[800],
-  bgInverse: white,
-  bgBackdrop: "rgba(0,0,0,.82)",
-  fg1: white, // 21:1
-  fg2: gray[300], // 12.04:1
-  fg3: gray[400], // 8.33:1
+  bgInverse: gray[100],
+  bgBackdrop: "rgba(10,10,10,.82)",
+  fg1: gray[100], // 16.91:1
+  fg2: gray[300], // 11.35:1
+  fg3: gray[400], // 7.85:1
   fgDisabled: gray[600], // exempt
   fgInverse: black,
-  line1: white,
-  line2: gray[536], // 4.62:1
+  line1: gray[100],
+  line2: gray[536], // 4.36:1 — control borders, ≥3:1
   line3: gray[800], // decorative
   lineDisabled: gray[700],
   focusRing: white,
-  brandMark1: brandMark[1], // 3.45:1 on black
-  brandMark2: brandMark[2], // 6.60:1 on black
+  brandMark1: brandMark[1], // 3.25:1
+  brandMark2: brandMark[2], // 6.22:1
   brand: indigo[500],
-  danger: red[500], // 6.15:1
-  success: green[500], // 7.18:1
-  warning: orange[500], // 6.62:1
-  info: indigo[500], // 6.49:1
-  btnPrimaryBg: white,
+  danger: red[500], // 5.80:1
+  success: green[500], // 6.77:1
+  warning: orange[500], // 6.24:1
+  info: indigo[500], // 6.12:1
+  btnPrimaryBg: gray[100],
   btnPrimaryFg: black,
   btnPrimaryBgHover: gray[200],
   btnPrimaryBgActive: gray[300],
@@ -137,13 +142,13 @@ export const darkSemanticColor = {
   btnDangerFg: black,
   btnDangerBgHover: red[400],
   btnDangerBgActive: red[300],
-  surfacePage: black,
-  surfaceCard: black,
-  textBody: white,
+  surfacePage: gray[950],
+  surfaceCard: gray[950],
+  textBody: gray[100],
   textMuted: gray[300],
   textCaption: gray[400],
-  textLink: white,
+  textLink: gray[100],
   borderDefault: gray[536],
-  borderStrong: white,
+  borderStrong: gray[100],
   borderHairline: gray[800],
 } as const satisfies SemanticColor;

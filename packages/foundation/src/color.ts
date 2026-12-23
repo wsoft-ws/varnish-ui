@@ -20,6 +20,7 @@ export const colorPrimitives = {
     700: "#3D3D3D",
     800: "#262626",
     900: "#141414",
+    950: "#0A0A0A",
   },
   red: {
     50: "#FFF2EE",
