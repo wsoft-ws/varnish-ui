@@ -20,7 +20,7 @@ export const colorPrimitives = {
     700: "#3D3D3D",
     800: "#262626",
     900: "#141414",
-    950: "#0A0A0A",
+    950: "#0C0C0C", // OKLCH L = L(900) - (L(800) - L(900)) / 2
   },
   red: {
     50: "#FFF2EE",
