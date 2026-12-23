@@ -1,4 +1,14 @@
-import { Button, FieldError, Label, ListBox, ListBoxItem, Popover, Select as AriaSelect, SelectValue, Text } from "react-aria-components";
+import {
+  Button,
+  FieldError,
+  Label,
+  ListBox,
+  ListBoxItem,
+  Popover,
+  Select as AriaSelect,
+  SelectValue,
+  Text,
+} from "react-aria-components";
 import type { SelectProps as AriaSelectProps } from "react-aria-components";
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
@@ -18,7 +28,17 @@ export interface SelectProps extends Omit<AriaSelectProps<object>, "children"> {
 }
 
 /** Select trigger button + popover listbox, styled as a line field with a drawn chevron. */
-export function Select({ label, help, error, options = [], size = "md", isInvalid, isRequired, className, ...rest }: SelectProps) {
+export function Select({
+  label,
+  help,
+  error,
+  options = [],
+  size = "md",
+  isInvalid,
+  isRequired,
+  className,
+  ...rest
+}: SelectProps) {
   return (
     <AriaSelect className="v-field" isInvalid={isInvalid || Boolean(error)} isRequired={isRequired} {...rest}>
       {label && (
@@ -31,11 +51,22 @@ export function Select({ label, help, error, options = [], size = "md", isInvali
           )}
         </Label>
       )}
-      <Button className={cx("v-input", "v-select__trigger", size !== "md" && `v-input--${size}`, typeof className === "string" ? className : undefined)}>
+      <Button
+        className={cx(
+          "v-input",
+          "v-select__trigger",
+          size !== "md" && `v-input--${size}`,
+          typeof className === "string" ? className : undefined,
+        )}
+      >
         <SelectValue />
         <span className="v-select__chev" aria-hidden="true" />
       </Button>
-      {help && !error && <Text slot="description" className="v-help">{help}</Text>}
+      {help && !error && (
+        <Text slot="description" className="v-help">
+          {help}
+        </Text>
+      )}
       <FieldError className="v-help v-help--error">{error}</FieldError>
       <Popover className="v-select__popover">
         <ListBox className="v-select__listbox">
@@ -45,7 +76,12 @@ export function Select({ label, help, error, options = [], size = "md", isInvali
                 {option}
               </ListBoxItem>
             ) : (
-              <ListBoxItem key={option.value} id={option.value} isDisabled={option.disabled} className="v-select__option">
+              <ListBoxItem
+                key={option.value}
+                id={option.value}
+                isDisabled={option.disabled}
+                className="v-select__option"
+              >
                 {option.label}
               </ListBoxItem>
             ),

@@ -12,7 +12,10 @@ export interface LinkProps extends Omit<AriaLinkProps, "children"> {
 /** Inline text link: 1px underline, 2px on hover. */
 export function Link({ quiet = false, className, children, ...rest }: LinkProps) {
   return (
-    <AriaLink className={cx("v-link", quiet && "v-link--quiet", typeof className === "string" ? className : undefined)} {...rest}>
+    <AriaLink
+      className={cx("v-link", quiet && "v-link--quiet", typeof className === "string" ? className : undefined)}
+      {...rest}
+    >
       {children}
     </AriaLink>
   );
