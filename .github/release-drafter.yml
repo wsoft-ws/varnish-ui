@@ -1,8 +1,9 @@
 name-template: "v$RESOLVED_VERSION"
 tag-template: "v$RESOLVED_VERSION"
 
-# PR titles follow Conventional Commits, so categories match on the title
-# first; labels stay as a manual override.
+# Sections come from the PR title (Conventional Commits) only. Labels are not
+# used for sections: v8 ORs `when` entries, so a label could never override a
+# conflicting title. Labels only exclude changes or force a version bump.
 categories:
   - type: "pre-exclude"
     when:
@@ -11,21 +12,18 @@ categories:
     semver-increment: "minor"
     exclusive: true
     when:
-      - conventional:
-          type: "feat"
-      - labels: ["feature", "enhancement"]
+      conventional:
+        type: "feat"
   - title: "🐛 Bug Fixes"
     exclusive: true
     when:
-      - conventional:
-          types: ["fix", "perf"]
-      - labels: ["fix", "bugfix", "bug"]
+      conventional:
+        types: ["fix", "perf"]
   - title: "🧰 Maintenance"
     exclusive: true
     when:
-      - conventional:
-          types: ["chore", "ci", "build", "refactor", "style", "docs", "test", "revert"]
-      - labels: ["chore", "maintenance", "dependencies"]
+      conventional:
+        types: ["chore", "ci", "build", "refactor", "style", "docs", "test", "revert"]
   - title: "Other Changes"
   - type: "version-resolver"
     semver-increment: "major"
