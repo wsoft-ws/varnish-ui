@@ -15,7 +15,11 @@ export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
 /** Transient notification: 1px black frame, tone shown by an 8px dot. */
 export function Toast({ tone = "default", title, children, action, onClose, className, ...rest }: ToastProps) {
   return (
-    <div role={tone === "danger" ? "alert" : "status"} className={cx("v-toast", tone !== "default" && `v-toast--${tone}`, className)} {...rest}>
+    <div
+      role={tone === "danger" ? "alert" : "status"}
+      className={cx("v-toast", tone !== "default" && `v-toast--${tone}`, className)}
+      {...rest}
+    >
       <span className="v-toast__mark" aria-hidden="true" />
       <div className="v-toast__content">
         {title && <span className="v-toast__title">{title}</span>}

@@ -14,7 +14,14 @@ export interface IconButtonProps extends Omit<AriaButtonProps, "children"> {
 }
 
 /** Square icon-only button. */
-export function IconButton({ label, variant = "secondary", size = "md", className, children, ...rest }: IconButtonProps) {
+export function IconButton({
+  label,
+  variant = "secondary",
+  size = "md",
+  className,
+  children,
+  ...rest
+}: IconButtonProps) {
   return (
     <AriaButton
       aria-label={label}

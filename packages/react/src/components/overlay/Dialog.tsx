@@ -19,7 +19,16 @@ export interface DialogProps {
 }
 
 /** Modal dialog: white panel with a 1px black frame over a translucent, blurred backdrop. */
-export function Dialog({ open = false, onClose, title, footer, width = 560, contained = false, children, className }: DialogProps) {
+export function Dialog({
+  open = false,
+  onClose,
+  title,
+  footer,
+  width = 560,
+  contained = false,
+  children,
+  className,
+}: DialogProps) {
   const dialogStyle = { "--_w": typeof width === "number" ? `${width}px` : width } as CSSProperties;
   const titleId = useId();
   return (

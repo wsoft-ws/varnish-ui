@@ -43,10 +43,7 @@ export const themeToCssVariables = (theme: Theme): Record<string, string> => {
     ...prefixed("space", spacing),
     ...bare(layout),
     ...Object.fromEntries(
-      Object.entries(radius).map(([key, value]) => [
-        `--${RADIUS_VAR_NAME[key as keyof Radius]}`,
-        String(value),
-      ]),
+      Object.entries(radius).map(([key, value]) => [`--${RADIUS_VAR_NAME[key as keyof Radius]}`, String(value)]),
     ),
     ...prefixed("font", typography.fontFamily),
     ...prefixed("fw", typography.fontWeight),

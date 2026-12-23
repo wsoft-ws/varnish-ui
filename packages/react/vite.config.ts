@@ -9,8 +9,7 @@ import pkg from "./package.json" with { type: "json" };
 // Bundling them would pull CJS-only modules (with `require()` calls) into the
 // ESM build, which breaks native ESM loaders like Vitest.
 const externalPackages = [...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.peerDependencies ?? {})];
-const isExternal = (id: string): boolean =>
-  externalPackages.some((name) => id === name || id.startsWith(`${name}/`));
+const isExternal = (id: string): boolean => externalPackages.some((name) => id === name || id.startsWith(`${name}/`));
 
 export default defineConfig({
   plugins: [

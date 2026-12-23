@@ -33,10 +33,18 @@ export function Card({
 }: CardProps) {
   const interactive = Boolean(href || onClick);
   const Tag = (href ? "a" : interactive ? "button" : "article") as ElementType;
-  const extra = Tag === "button" ? { type: "button", style: { textAlign: "left", font: "inherit", width: "100%" } as CSSProperties } : {};
+  const extra =
+    Tag === "button"
+      ? { type: "button", style: { textAlign: "left", font: "inherit", width: "100%" } as CSSProperties }
+      : {};
   return (
     <Tag
-      className={cx("v-card", variant !== "line" && `v-card--${variant}`, interactive && "v-card--interactive", className)}
+      className={cx(
+        "v-card",
+        variant !== "line" && `v-card--${variant}`,
+        interactive && "v-card--interactive",
+        className,
+      )}
       href={href}
       onClick={onClick}
       aria-disabled={disabled || undefined}

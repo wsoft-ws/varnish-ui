@@ -15,7 +15,15 @@ export interface TagProps {
 }
 
 /** Keyword / filter chip. Toggleable (selected) or removable (onRemove). */
-export function Tag({ selected, onSelectedChange, onRemove, size = "md", disabled = false, className, children }: TagProps) {
+export function Tag({
+  selected,
+  onSelectedChange,
+  onRemove,
+  size = "md",
+  disabled = false,
+  className,
+  children,
+}: TagProps) {
   const classNames = cx("v-tag", size === "sm" && "v-tag--sm", className);
   if (selected !== undefined || onSelectedChange) {
     return (
