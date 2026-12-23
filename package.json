@@ -9,7 +9,7 @@
     "build-storybook": "pnpm --filter @varnish-ui/react run build-storybook",
     "typecheck": "pnpm -r run typecheck",
     "clean": "pnpm -r run clean",
-    "lint": "oxlint",
+    "lint": "oxlint --deny-warnings",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check"
   },
