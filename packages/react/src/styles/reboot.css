@@ -1,16 +1,22 @@
 /* Varnish-UI Reboot */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:var(--font-sans);font-size:var(--fs-body);font-weight:var(--fw-bold);line-height:var(--lh-body);letter-spacing:var(--ls-body);color:var(--fg-1);background-color:var(--bg-canvas);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;word-break:normal;overflow-wrap:anywhere;line-break:strict}
+/* No synthesized italics for Japanese glyphs */
+html:lang(ja){font-synthesis-style:none}
+body{margin:0;font-family:var(--font-sans);font-size:var(--fs-body);font-weight:var(--fw-bold);line-height:var(--lh-body);letter-spacing:var(--ls-body);color:var(--fg-1);background-color:var(--bg-canvas);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;word-break:normal;overflow-wrap:anywhere;line-break:strict;text-autospace:normal}
 h1,h2,h3,h4,h5,h6{margin:0 0 var(--space-4);font-weight:var(--fw-bold);line-height:var(--lh-heading);letter-spacing:var(--ls-heading);font-feature-settings:"palt";text-wrap:balance;word-break:auto-phrase}
 h1{font-size:var(--fs-h1);line-height:var(--lh-tight);letter-spacing:var(--ls-display)}h2{font-size:var(--fs-h2)}h3{font-size:var(--fs-h3)}h4{font-size:var(--fs-h4)}h5{font-size:var(--fs-h5)}h6{font-size:var(--fs-h6)}
 p{margin:0 0 var(--paragraph-gap);text-wrap:pretty}
 p:last-child{margin-bottom:0}
+/* Safari only (hanging-punctuation detects WebKit): text-wrap:pretty adds extra lines to Japanese paragraphs (WebKit bug 332074) */
+@supports (hanging-punctuation:first){p:lang(ja){text-wrap:wrap}}
 ul,ol{margin:0 0 var(--paragraph-gap);padding-left:1.5em}
 li+li{margin-top:var(--space-1)}
 dl{margin:0}dd{margin:0}
 small{font-size:var(--fs-caption)}
 strong,b{font-weight:var(--fw-bold)}
+/* Everything is already bold, so Japanese emphasis uses sesame dots instead of slanting */
+em:lang(ja){font-style:normal;text-emphasis:filled sesame}
 a{color:var(--text-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;transition:text-decoration-thickness var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard)}
 a:hover{color:var(--text-link);text-decoration-thickness:2px}
 a:active{color:var(--fg-2)}
@@ -28,7 +34,7 @@ table{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
 th{text-align:left;font-weight:var(--fw-bold);color:var(--fg-2);font-size:var(--fs-caption);letter-spacing:var(--ls-caption);text-transform:uppercase}
 th,td{padding:var(--space-3) var(--space-4) var(--space-3) 0;border-bottom:var(--line-width) solid var(--line-3)}
 thead th{border-bottom-color:var(--line-1)}
-code,kbd,samp,pre{font-family:var(--font-mono);font-size:.875em;font-weight:var(--fw-regular)}
+code,kbd,samp,pre{font-family:var(--font-mono);font-size:.875em;font-weight:var(--fw-regular);text-autospace:no-autospace;text-spacing-trim:space-all}
 code{padding:.1em .35em;border:var(--line-width) solid var(--line-3)}
 pre{margin:0 0 var(--paragraph-gap);padding:var(--space-4);overflow:auto;border:var(--line-width) solid var(--line-3)}
 pre code{padding:0;border:0}
