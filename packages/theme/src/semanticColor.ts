@@ -116,24 +116,24 @@ export const darkSemanticColor = {
   bgHover: gray[900],
   bgPressed: gray[800],
   bgInverse: gray[100],
-  bgBackdrop: "rgba(10,10,10,.82)",
-  fg1: gray[100], // 16.91:1
-  fg2: gray[300], // 11.35:1
-  fg3: gray[400], // 7.85:1
+  bgBackdrop: "rgba(12,12,12,.82)",
+  fg1: gray[100], // 16.71:1
+  fg2: gray[300], // 11.22:1
+  fg3: gray[400], // 7.75:1
   fgDisabled: gray[600], // exempt
   fgInverse: black,
   line1: gray[100],
-  line2: gray[536], // 4.36:1 — control borders, ≥3:1
+  line2: gray[536], // 4.31:1 — control borders, ≥3:1
   line3: gray[800], // decorative
   lineDisabled: gray[700],
   focusRing: white,
-  brandMark1: brandMark[1], // 3.25:1
-  brandMark2: brandMark[2], // 6.22:1
+  brandMark1: brandMark[1], // 3.21:1
+  brandMark2: brandMark[2], // 6.15:1
   brand: indigo[500],
-  danger: red[500], // 5.80:1
-  success: green[500], // 6.77:1
-  warning: orange[500], // 6.24:1
-  info: indigo[500], // 6.12:1
+  danger: red[500], // 5.73:1
+  success: green[500], // 6.69:1
+  warning: orange[500], // 6.17:1
+  info: indigo[500], // 6.04:1
   btnPrimaryBg: gray[100],
   btnPrimaryFg: black,
   btnPrimaryBgHover: gray[200],
