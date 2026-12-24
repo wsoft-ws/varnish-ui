@@ -33,8 +33,9 @@ jobs:
 
       - run: pnpm -r --filter=./packages/* run build
 
-      # Trusted publishing: pnpm exchanges the id-token for a short-lived npm
-      # token and attaches provenance itself, so no NPM_TOKEN is needed. Each
-      # package must list this workflow (publish.yml) as a trusted publisher
-      # on npmjs.com.
-      - run: pnpm -r --filter=./packages/* publish --access public --no-git-checks
+      # pnpm pack rewrites workspace:* deps; pnpm has no `stage` command.
+      - run: pnpm -r --filter=./packages/* pack --pack-destination "$RUNNER_TEMP/dist"
+
+      # Trusted publishing with staged publishing: each version waits on
+      # npmjs.com for approval (foundation → theme → react).
+      - run: for t in "$RUNNER_TEMP"/dist/*.tgz; do npm stage publish "$t" --access public; done
